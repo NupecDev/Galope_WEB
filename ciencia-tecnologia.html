@@ -163,14 +163,14 @@
 
 
         <!--Video Popup-->
-        <div id="video-popup" class="video-popup">
+        <div id="video-popup" class="video-popup video-popup--modal" role="dialog" aria-modal="true" aria-label="Video">
             <div class="popup-inner">
                 <div class="close-video"><span class="fas fa-times"></span></div>
                 <div class="overlay-layer"></div>
                 <div class="auto-container">
                     <div class="video-content">
-                        <iframe width="800" height="450" src="https://www.youtube.com/embed/kvfHSKojdiI"
-                            title="YouTube video player" frameborder="0"
+                        <iframe width="800" height="450" src=""
+                            title="La ciencia detrás de Galope" frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     </div>
@@ -466,9 +466,13 @@
                             digestibilidad del almidón.</p>
                     </div>
                     <div class="col-lg-5 col-md-12">
-                        <!-- TODO: video corto del extrusor en operación -->
-                        <figure class="media-box"><img src="assets/images/resource/about-5.jpg"
-                                alt="Extrusión GALOPE®" loading="lazy"></figure>
+                        <!-- Video: "La ciencia detrás de Galope." (YouTube). Se abre en #video-popup -->
+                        <button type="button" class="video-cover js-video-open" data-video="U3KkrwnLlUo"
+                            aria-label="Ver video: La ciencia detrás de Galope">
+                            <img src="assets/images/resource/video-ciencia-galope.webp" width="1280" height="720"
+                                alt="La ciencia detrás de Galope" loading="lazy">
+                            <span class="video-cover__play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                        </button>
                     </div>
                 </div>
 
@@ -630,14 +634,13 @@
                     </div>
                 </div>
 
-                <div class="split-panel bg-white">
+                <div class="split-panel split-panel--full-media bg-white">
                     <div class="row g-0">
-                        <div class="col-lg-4 col-md-12">
-                            <!-- TODO: foto de sesión de equinoterapia -->
-                            <figure class="media-box"><img src="assets/images/resource/about-6.jpg"
-                                    alt="Fundación INCASARA" loading="lazy"></figure>
+                        <div class="col-xl-7 col-12">
+                            <figure class="media-box"><img src="assets/images/resource/incasara-equinoterapia.jpg" width="809" height="500"
+                                    alt="Sesión de equinoterapia de Fundación INCASARA" loading="lazy"></figure>
                         </div>
-                        <div class="col-lg-8 col-md-12 d-flex align-items-center">
+                        <div class="col-xl-5 col-12 d-flex align-items-center">
                             <div class="split-content">
                                 <span class="custom-text d-block mb_15">FUNDACIÓN INCASARA</span>
                                 <a href="https://incasara.org/" target="_blank" rel="noopener" class="partner-logo mb_20"><img
@@ -777,6 +780,16 @@
 
     <!-- main-js -->
     <script src="./assets/js/script.js"></script>
+    <script>
+        // Video con portada: carga el video de YouTube al abrir (el popup del template lo borra al cerrar)
+        document.querySelectorAll('.js-video-open').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var popup = document.getElementById('video-popup');
+                popup.querySelector('iframe').src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.video + '?autoplay=1&rel=0';
+                popup.classList.add('popup-visible');
+            });
+        });
+    </script>
 
 </body><!-- End of .page_wrapper -->
 

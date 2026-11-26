@@ -337,6 +337,10 @@
     padding: 150px 0 90px;
     overflow: hidden;
 }
+.product-hero .bg-layer {
+    height: 100%;
+    background-size: cover;
+}
 .product-hero .bg-layer::after {
     content: '';
     position: absolute;
@@ -726,3 +730,148 @@
     aspect-ratio: 1 / 1;
     object-fit: cover;
 }
+
+/* Cards de producto (Home): render del saco en lugar del círculo */
+.service-block-one .inner-box .image-box--render,
+.service-block-one .inner-box .image-box--render .image {
+    border-radius: 0;
+    overflow: visible;
+}
+.service-block-one .inner-box .image-box--render:before {
+    display: none;
+}
+.service-block-one .inner-box .image-box--render .image {
+    padding-top: 30px;
+    text-align: center;
+}
+.service-block-one .inner-box .image-box--render .image img {
+    width: auto;
+    max-width: 100%;
+    height: 280px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 0;
+    filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.18));
+    transform-origin: center bottom;
+}
+.service-block-one .inner-box:hover .image-box--render .image img {
+    transform: scale(1.04) translateY(-4px);
+}
+
+/* Cards de producto (Home): arriba se desvanece a transparente, abajo conserva la curva.
+   El fondo y la sombra pasan a ::before para poder enmascararlos sin afectar el contenido.
+   El ::before es 60px más grande por lado (para que quepa la sombra) y pinta el blanco solo
+   en su content-box; por eso sus radios son los de la card + 60px. */
+#productos .service-block-one .inner-box {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0 0 30px 60px;
+    isolation: isolate;
+}
+#productos .service-block-one .inner-box::before {
+    content: '';
+    position: absolute;
+    inset: -60px;
+    z-index: -1;
+    padding: 60px;
+    background: #fff content-box;
+    border-radius: 0 0 90px 120px;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.08));
+    -webkit-mask-image: linear-gradient(to bottom, transparent 60px, #000 calc(60px + 45%));
+            mask-image: linear-gradient(to bottom, transparent 60px, #000 calc(60px + 45%));
+    pointer-events: none;
+}
+
+/* Panel INCASARA (Ciencia y Tecnología): la foto se ve siempre completa, en su proporción
+   natural, y es la que define la altura; el texto se compacta para caber a su lado. */
+.split-panel--full-media .media-box {
+    height: auto;
+    aspect-ratio: 809 / 500;
+    min-height: 0;
+}
+.split-panel--full-media .media-box img {
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+}
+.split-panel--full-media .split-content { padding: 20px 40px; }
+.split-panel--full-media .partner-logo { margin-bottom: 12px !important; }
+.split-panel--full-media .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 30px;
+    margin: 16px 0 22px;
+}
+.split-panel--full-media .stat-row .stat-number { font-size: 34px; }
+.split-panel--full-media .stat-row p { font-size: 14px; line-height: 1.4; }
+
+/* Video con portada (Ciencia y Tecnología · Extrusión) */
+.video-cover {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    cursor: pointer;
+}
+.video-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.video-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.15);
+    transition: background 0.3s ease;
+}
+.video-cover__play {
+    position: absolute;
+    /* Abajo a la izquierda: en el centro taparía el título de la portada */
+    top: 80%;
+    left: 21%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(48px, 11%, 76px);
+    aspect-ratio: 1;
+    height: auto;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    font-size: clamp(16px, 2.2vw, 22px);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.video-cover__play i { margin-left: 4px; }
+.video-cover:hover img { transform: scale(1.03); }
+.video-cover:hover::after { background: rgba(0, 0, 0, 0.3); }
+.video-cover:hover .video-cover__play,
+.video-cover:focus-visible .video-cover__play {
+    transform: translate(-50%, -50%) scale(1.08);
+    box-shadow: 0 0 0 14px rgba(255, 255, 255, 0.3);
+}
+.video-cover:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+
+/* Popup de video a pantalla completa, 16:9 centrado */
+.video-popup--modal { top: 0; height: 100%; }
+.video-popup--modal .popup-inner { display: flex; align-items: center; }
+.video-popup--modal .video-content { padding: 60px 0; }
+.video-popup--modal .video-content iframe {
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    z-index: 2;
+}
+.video-popup--modal .close-video { font-size: 28px; top: 24px; right: 30px; }
+.video-popup--modal .auto-container { width: 100%; }

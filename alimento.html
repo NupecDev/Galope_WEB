@@ -378,7 +378,7 @@
         <!-- page-title -->
         <section class="page-title product-hero hero-left">
             <div class="bg-layer" id="cover-product"
-                style="background-image: url(./assets/images/background/page-title.jpg);"></div>
+                style="background-color: #111;"></div>
             <div class="auto-container">
                 <div class="row align-items-center">
                     <div class="col-lg-7 col-md-12">
@@ -717,6 +717,8 @@
     <script>
         // Fotos provisionales (placeholders) hasta tener las definitivas
         const PHOTO_HERO = './assets/images/resource/about-3.jpg';
+        // Encuadre de la foto de portada por producto (por defecto: center)
+        const HERO_POSITION = {};
         const PHOTO_SECTION = './assets/images/resource/about-5.jpg';
         const BENEFIT_ICONS = ['fa-heart', 'fa-bullseye', 'fa-bolt', 'fa-seedling'];
 
@@ -768,7 +770,9 @@
                 heroRender.alt = product.title;
                 heroRender.hidden = false;
             }
-            document.getElementById('cover-product').style.backgroundImage = `url(${PHOTO_HERO})`;
+            const cover = document.getElementById('cover-product');
+            cover.style.backgroundImage = `url(./assets/images/hero/hero-${product.product}.webp)`;
+            cover.style.backgroundPosition = HERO_POSITION[product.product] || 'center';
 
             // P2 · Descripción principal
             const { lead, rest } = splitLead(product.description);
