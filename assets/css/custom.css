@@ -570,7 +570,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
+    background: transparent;
     padding: 30px;
 }
 .media-box--contain img {
@@ -795,6 +795,25 @@
     object-fit: cover;
 }
 .split-panel--full-media .split-content { padding: 20px 40px; }
+
+/* Collage de 3 fotos (INCASARA): una grande arriba, dos abajo */
+.media-collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.1fr 1fr;
+    gap: 6px;
+    height: 100%;
+    aspect-ratio: 809 / 760;
+}
+.media-collage figure { margin: 0; overflow: hidden; min-height: 0; }
+.media-collage__main { grid-column: 1 / -1; }
+.media-collage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+}
 .split-panel--full-media .partner-logo { margin-bottom: 12px !important; }
 .split-panel--full-media .stat-row {
     display: grid;
@@ -875,3 +894,65 @@
 }
 .video-popup--modal .close-video { font-size: 28px; top: 24px; right: 30px; }
 .video-popup--modal .auto-container { width: 100%; }
+
+/* Carrusel de galería en "¿Para qué caballos?" */
+.recommended-gallery { position: relative; }
+.recommended-gallery .owl-carousel,
+.recommended-gallery .owl-stage-outer,
+.recommended-gallery .owl-stage,
+.recommended-gallery .owl-item,
+.recommended-gallery .item,
+.recommended-gallery .item a { height: 100%; }
+.recommended-gallery .item a { display: block; cursor: zoom-in; }
+.recommended-gallery .item img { width: 100%; height: 100%; object-fit: scale-down; }
+.recommended-gallery .owl-nav {
+    position: absolute;
+    inset: 50% 15px auto 15px;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+.recommended-gallery .owl-nav button.owl-prev,
+.recommended-gallery .owl-nav button.owl-next {
+    pointer-events: auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85) !important;
+    color: #000 !important;
+    font-size: 20px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+.recommended-gallery .owl-nav button:hover { background: #fff !important; }
+
+/* Banner de productos: logo GALOPE® (blanco) sobre el nombre del producto */
+.banner-carousel .content-box h2 .hero-brand-logo {
+    display: block;
+    width: auto;
+    height: 70px;
+    max-width: 100%;
+    margin-bottom: 12px;
+}
+@media only screen and (max-width: 767px) {
+    .banner-carousel .content-box h2 .hero-brand-logo { height: 45px; }
+}
+
+/* Hero de producto individual: logo GALOPE® sobre el nombre */
+.product-hero .content-box h1 .hero-brand-logo {
+    display: block;
+    width: auto;
+    height: 75px;
+    max-width: 100%;
+    margin-bottom: 12px;
+}
+@media only screen and (max-width: 991px) {
+    .product-hero .content-box h1 .hero-brand-logo {
+        height: 50px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
