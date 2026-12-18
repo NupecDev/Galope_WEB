@@ -298,6 +298,7 @@
                                             </li>   -->
                                             <!-- <li><a href="casos.html">Casos de éxito</a></li> -->
                                             <li><a href="https://naequina.com/" target="_blank">NAEQUINA</a></li>
+                                            <li><a href="https://incasara.org/" target="_blank" rel="noopener">INCASARA</a></li>
                                             <li><a href="contact.html">Contacto</a></li>
                                         </ul>
                                     </div>
@@ -384,11 +385,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-5 col-md-12">
-                        <figure class="hero-render">
-                            <img id="hero-render" src="" alt="" hidden>
-                        </figure>
-                    </div>
                 </div>
             </div>
         </section>
@@ -435,6 +431,16 @@
                         <h2>Beneficios destacados</h2>
                     </div>
                     <div class="row g-4" id="benefits-list"></div>
+                </div>
+            </section>
+
+            <!-- Carrusel: otros productos GALOPE® -->
+            <section class="bg-light-section pt_80 pb_80 product-carousel-section" aria-labelledby="product-carousel-title">
+                <div class="auto-container">
+                    <div class="sec-title mb_40">
+                        <h2 id="product-carousel-title">Conoce otros productos</h2>
+                    </div>
+                    <div class="owl-carousel owl-theme product-carousel" id="product-carousel"></div>
                 </div>
             </section>
 
@@ -552,6 +558,7 @@
                     <div class="row g-4" id="complement-list"></div>
                 </div>
             </section>
+
         </div>
         <!-- product-details end -->
 
@@ -766,12 +773,6 @@
             titleEl.append(brandLogo, nameSpan);
             document.getElementById('hero-subtitle').textContent = product.subtitle || '';
             document.getElementById('hero-claim').textContent = product.claim || '';
-            const heroRender = document.getElementById('hero-render');
-            if (product.packageimage) {
-                heroRender.src = product.packageimage;
-                heroRender.alt = product.title;
-                heroRender.hidden = false;
-            }
             const cover = document.getElementById('cover-product');
             cover.style.backgroundImage = `url(./assets/images/hero/hero-${product.product}.webp)`;
             cover.style.backgroundPosition = HERO_POSITION[product.product] || 'center';
@@ -878,6 +879,54 @@
             } else {
                 complementSection.style.display = 'none';
             }
+
+            renderProductNav(product, products);
+        }
+
+        // Color de marca por producto (variables de style.css)
+        const PRODUCT_COLOR = {
+            'alto-rendimiento': 'var(--alto_rendimiento-color)',
+            'zen': 'var(--zen-color)',
+            'balance': 'var(--balance-color)',
+            'reproductoras': 'var(--reproductoras-color)',
+            'energy': 'var(--energy-color)',
+            'protein': 'var(--protein-color)',
+            '300-varas': 'var(--varas-color)'
+        };
+
+        // Carrusel de otros productos
+        function renderProductNav(product, products) {
+            const link = p => `alimento.html?product=${encodeURIComponent(p.product)}`;
+            const cardImage = p => (p.packageimage || '').replace(/package\.png$/, 'package-card.webp');
+            const i = products.findIndex(p => p.product === product.product);
+
+            // Los demás productos, empezando por el que sigue al actual
+            const others = products.slice(i + 1).concat(products.slice(0, i));
+            const $carousel = $('#product-carousel');
+            $carousel.html(others.map(p => `
+                <div class="item">
+                    <a class="product-card" href="${link(p)}" style="--p-color:${PRODUCT_COLOR[p.product] || '#000'}">
+                        <figure><img src="${cardImage(p)}" alt="${p.title}" loading="lazy"></figure>
+                        <span class="card-kicker">${p.subtitle || ''}</span>
+                        <h5>${p.title}</h5>
+                        <p>${p.claim || ''}</p>
+                        <span class="card-link">Ver producto →</span>
+                    </a>
+                </div>`).join(''));
+            $carousel.owlCarousel({
+                loop: others.length > 5,
+                margin: 18,
+                nav: true,
+                dots: true,
+                smartSpeed: 600,
+                navText: ['<span class="fas fa-angle-left" aria-hidden="true"></span>', '<span class="fas fa-angle-right" aria-hidden="true"></span>'],
+                responsive: {
+                    0: { items: 2, stagePadding: 30 },
+                    768: { items: 3 },
+                    992: { items: 4 },
+                    1200: { items: 5 }
+                }
+            });
         }
 
         function showError(message) {
